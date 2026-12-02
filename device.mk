@@ -21,19 +21,20 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 ENABLE_VIRTUAL_AB := true
 AB_OTA_UPDATER := true
 
-AB_OTA_PARTITIONS := \
+# A/B
+AB_OTA_PARTITIONS += \
     boot \
     dtbo \
-    lk \
-    vendor_boot \
+    product \
     system \
     system_ext \
-    vendor \
-    vendor_dlkm \
-    product \
+    odm_dlkm \
     vbmeta \
     vbmeta_system \
-    vbmeta_vendor
+    vbmeta_vendor \
+    vendor \
+    vendor_dlkm \
+    vendor_boot
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
