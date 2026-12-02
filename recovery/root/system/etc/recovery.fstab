@@ -53,8 +53,8 @@ vendor_dlkm     /vendor_dlkm                ext4       ro      wait,slotselect,l
 odm_dlkm        /odm_dlkm                   ext4       ro      wait,slotselect,logical,first_stage_mount
 
 # Xiaomi Partitions
-mi_ext          /mnt/vendor/mi_ext          erofs      ro wait,slotselect,avb=vbmeta,logical,first_stage_mount,nofail
-mi_ext          /mnt/vendor/mi_ext          ext4       ro wait,slotselect,avb=vbmeta,logical,first_stage_mount,nofail
+mi_ext          /mi_ext                     erofs      ro      wait,slotselect,avb=vbmeta,logical,first_stage_mount,nofail
+mi_ext          /mi_ext                     ext4       ro      wait,slotselect,avb=vbmeta,logical,first_stage_mount,nofail
 
 # Userdata
 /dev/block/by-name/userdata                 /data       f2fs        noatime,nosuid,nodev,gc_merge,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=1065,inlinecrypt wait,check,formattable,quota,latemount,resize,reservedsize=128m,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,fsverity,sysfs_path=/sys/devices/platform/soc/112b0000.ufshci
